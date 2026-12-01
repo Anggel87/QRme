@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202923">
+  <meta name="description" content="Crea tu tarjeta de contacto y compártela con un código QR.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/qrcode.js"></script>
+  <script defer src="./vendor/qrcode-utf8.js"></script>
+  <script type="module" src="./app.js"></script>
+  <title>QRme — Tarjeta de contacto</title>
+</head>
+<body>
+  <header class="header"><a href="./" class="brand" aria-label="QRme inicio">QR<span>me</span><span class="brand-mark" aria-hidden="true"></span></a><button id="install" class="button secondary compact" hidden>Instalar</button></header>
+  <main>
+    <div class="intro"><h1>Tu tarjeta de contacto.</h1><p>Completa tus datos y compártelos con un QR.</p></div>
+    <div class="layout">
+      <section class="editor" aria-labelledby="editor-title">
+        <h2 id="editor-title">Tus datos</h2>
+        <form id="contact-form">
+          <label for="name">Nombre <span aria-hidden="true">*</span></label><input id="name" name="name" maxlength="60" autocomplete="name" placeholder="Nombre y apellido" required>
+          <label for="title">Puesto <span class="optional">Opcional</span></label><input id="title" name="title" maxlength="70" autocomplete="organization-title" placeholder="Ej. Diseñadora gráfica">
+          <label for="phone">Teléfono <span aria-hidden="true">*</span></label><input id="phone" name="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="+52 123 456 7890" required aria-describedby="phone-help"><p class="help" id="phone-help">Incluye el código de país.</p>
+          <div class="social-heading"><h3>Redes sociales <span class="optional">Opcional</span></h3><button type="button" id="add-social" class="text-button">Añadir enlace</button></div>
+          <div id="socials"></div>
+          <div class="form-actions"><button class="button primary" id="save" type="submit" disabled>Guardar tarjeta</button><span class="help" id="save-state"></span></div>
+        </form>
+      </section>
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-heading"><h2 id="preview-title">Tu tarjeta</h2><span class="help">Vista previa</span></div>
+        <div class="contact-card">
+          <div class="card-top"><span class="card-label">CONTACTO</span><span class="card-brand" aria-hidden="true">QRme</span></div>
+          <h3 id="card-name">Tu nombre</h3><p id="card-title">Tu puesto</p>
+          <div class="qr-area"><canvas id="qr" width="360" height="360" role="img" aria-label="Vista previa del código QR de contacto"></canvas><p id="qr-hint">Completa nombre y teléfono para generar tu QR.</p></div>
+          <div class="card-bottom"><p id="card-phone">Tu teléfono</p><ul id="card-socials" aria-label="Redes sociales"></ul></div>
+        </div>
+        <p class="scan-note">Escanea el QR con la cámara para guardar el contacto.</p>
+        <div class="share-actions"><button id="share" class="button primary" disabled>Compartir tarjeta</button><button id="download" class="button secondary" disabled>Guardar contacto (.vcf)</button></div>
+        <p class="help share-note">Tus datos se guardan en este navegador. El QR contiene tu contacto, no un enlace a esta página.</p>
+      </section>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+  <noscript>Activa JavaScript para crear tu tarjeta de contacto.</noscript>
+</body>
+</html>
